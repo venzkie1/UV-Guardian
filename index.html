@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UV Guardian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🌦️ UV Guardian</h1>
+
+    <div class="input-section">
+      <label for="city">🏙️ Enter City:</label>
+      <input type="text" id="city" placeholder="e.g., Cebu" />
+
+      <label for="skinType">🧴 Skin Type:</label>
+      <select id="skinType">
+        <option value="1">Type I – Pale, always burns</option>
+        <option value="2">Type II – Fair, usually burns</option>
+        <option value="3" selected>Type III – Medium, sometimes burns</option>
+        <option value="4">Type IV – Olive, rarely burns</option>
+        <option value="5">Type V – Brown, very rarely burns</option>
+        <option value="6">Type VI – Dark, never burns</option>
+      </select>
+
+      <button onclick="getUVFromCity()">📍 Check by City</button>
+      <button onclick="getUVFromLocation()">📡 Use My Location</button>
+    </div>
+
+    <div class="recent-box">
+      <h3>🕘 Recent Cities</h3>
+      <ul id="cityList"></ul>
+      <button onclick="clearRecentCities()">🧹 Clear Recent</button>
+    </div>
+
+    <div id="result" class="result-box">Enter a city or use your location.</div>
+    <div id="weather" class="result-box weather-box" style="display:none;"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
