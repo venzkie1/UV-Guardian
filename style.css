@@ -6,14 +6,14 @@ body {
   text-align: center;
 }
 
-.container {
+/* .container {
   max-width: 540px;
   margin: 40px auto;
   padding: 30px;
   background: #ffffff;
   border-radius: 20px;
   box-shadow: 0 6px 16px rgba(0,0,0,0.1);
-}
+} */
 
 h1 {
   font-size: 32px;
@@ -157,4 +157,34 @@ select {
 .weather-box strong {
   display: inline-block;
   margin-top: 5px;
+}
+
+.main-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.info-box {
+  flex: 0 0 350px; /* fixed sidebar width */
+  background-color: #f9f9f9;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.container {
+  flex: 1;
+  max-width: 540px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
