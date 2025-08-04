@@ -122,21 +122,37 @@ async function getUVData(latitude, longitude, label) {
       return;
     }
 
-    let message = "";
-    if (uv < 3) message = "🟢 Low – Safe to go outside!";
-    else if (uv < 6) message = "🟡 Moderate – Wear sunglasses!";
-    else if (uv < 8) message = "🟠 High – Wear sunscreen!";
-    else if (uv < 11) message = "🔴 Very High – Avoid midday sun!";
-    else message = "🟣 Extreme – Stay indoors if possible!";
+    // Determine message and color level
+    let level = "", message = "";
+    if (uv < 3) {
+      level = "🟢 Low";
+      message = "Safe to go outside!";
+    } else if (uv < 6) {
+      level = "🟡 Moderate";
+      message = "Wear sunglasses!";
+    } else if (uv < 8) {
+      level = "🟠 High";
+      message = "Wear sunscreen!";
+    } else if (uv < 11) {
+      level = "🔴 Very High";
+      message = "Avoid midday sun!";
+    } else {
+      level = "🟣 Extreme";
+      message = "Stay indoors if possible!";
+    }
 
     const safeTime = calculateSafeExposure(uv, skinType);
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
     resultEl.innerHTML = `
-      <strong>UV Index for ${label}:</strong><br>
-      <span style="font-size: 28px">${uv}</span><br>
-      ${message}<br><br>
-      <strong>Safe Exposure Time for Skin Type ${skinType}:</strong><br>
-      <span style="font-size: 22px">${safeTime}</span>
+      <div style="font-size: 20px; font-weight: bold;">${label}</div>
+      <div style="color: gray; font-size: 14px;">${timeStr}<br>Updated just now</div>
+      <br>
+      <div style="font-size: 22px;">UV Index: <strong>${uv}</strong> <span style="font-size: 16px;">(${level})</span></div>
+      <div style="font-size: 16px; margin-bottom: 10px;">${message}</div>
+      <div style="font-size: 18px;">☀️ Safe Exposure for Skin Type ${skinType}:</div>
+      <div style="font-size: 22px; font-weight: bold;">${safeTime}</div>
     `;
   } catch (err) {
     console.error(err);
